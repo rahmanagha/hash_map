@@ -82,4 +82,47 @@ describe LinkedList do
       _(@list.to_s).must_equal("( dog ) -> (  ) -> nil")
     end
   end
+
+  describe "#pop" do
+    it "returns nil for an empty list" do
+      _(@list.pop).must_be_nil
+    end
+    it "makes list with one node empty and returns value of the removed node" do
+      @list.append("dog")
+      _(@list.pop).must_equal("dog")
+      _(@list.to_s).must_equal("")
+    end
+
+    it "removes first node from list and returns its value" do
+      @list.append("cat")
+      @list.append("dog")
+      @list.append("bird")
+      _(@list.pop).must_equal("cat")
+      _(@list.size).must_equal(2)
+      _(@list.to_s).must_equal("( dog ) -> ( bird ) -> nil")
+    end
+  end
+
+  describe "#at" do
+    it "returns nil for an empty list" do
+      _(@list.at(0)).must_be_nil
+    end
+
+    it "returns value of node with valid index" do
+      @list.append("cat")
+      @list.append("dog")
+      _(@list.at(0)).must_equal("cat")
+    end
+
+    it "returns nil with out-of-range indices" do
+      @list.append("cat")
+      _(@list.at(1)).must_be_nil
+      _(@list.at(10)).must_be_nil
+    end
+
+    it "returns nil for a negative index" do
+      @list.append("cat")
+      _(@list.at(-1)).must_be_nil
+    end
+  end
 end
