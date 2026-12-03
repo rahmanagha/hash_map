@@ -30,4 +30,17 @@ describe LinkedList do
       _(@list.size).must_equal(2)
     end
   end
+
+  describe "#prepend" do
+    it "adds a node to the empty list" do
+      @list.prepend("cat")
+      _(@list.to_s).must_equal("( cat ) -> nil")
+    end
+
+    it "adds to the start of a non-empty list" do
+      @list.prepend("dog")
+      @list.prepend("cat")
+      _(@list.to_s).must_equal("( cat ) -> ( dog ) -> nil")
+    end 
+  end
 end
