@@ -43,4 +43,43 @@ describe LinkedList do
       _(@list.to_s).must_equal("( cat ) -> ( dog ) -> nil")
     end 
   end
+
+  describe "#head" do
+    it "returns nil for an empty list" do
+      _(@list.head).must_be_nil
+    end
+
+    it "returns the value of first node" do
+      @list.append("dog")
+      @list.append("cat")
+      _(@list.head).must_equal("dog")
+    end
+
+    it "returns nil when the first node's stored value is nil, but the list is not empty" do
+      @list.append(nil)
+      _(@list.head).must_be_nil
+      _(@list.size).must_equal(1)
+      _(@list.to_s).must_equal("(  ) -> nil")
+    end
+  end
+
+  describe "#tail" do
+    it "returns nil for an empty list" do
+      _(@list.tail).must_be_nil
+    end
+
+    it "returns the value of last node" do
+      @list.append("dog")
+      @list.append("cat")
+      _(@list.tail).must_equal("cat")
+    end
+
+    it "returns nil when the last node's stored value is nil, but the list is not empty" do
+      @list.append("dog")
+      @list.append(nil)
+      _(@list.tail).must_be_nil
+      _(@list.size).must_equal(2)
+      _(@list.to_s).must_equal("( dog ) -> (  ) -> nil")
+    end
+  end
 end
