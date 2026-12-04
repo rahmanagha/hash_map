@@ -125,4 +125,51 @@ describe LinkedList do
       _(@list.at(-1)).must_be_nil
     end
   end
+
+  describe "#contains?" do
+
+    it "returns true if value is in the list" do
+      @list.append("cat")
+      _(@list.contains?("cat")).must_equal(true)
+    end
+
+    it "returns false if value isn't in the list" do
+      @list.append("cat")
+      _(@list.contains?("dog")).must_equal(false)
+    end
+
+    it "returns true even if there are more than one match" do
+      @list.append("dog")
+      @list.append("cat")
+      @list.append("dog")
+      @list.append("cat")
+      _(@list.contains?("cat")).must_equal(true)
+    end
+
+    it "returns false for an empty list" do
+      _(@list.contains?("cat")).must_equal(false)
+    end
+  end
+
+  describe "#index" do
+    
+    it "returns index of an node that contains value" do
+      @list.append("dog")
+      @list.append("cat")
+      _(@list.index("cat")).must_equal(1)
+    end
+
+    it "returns index of first matched value even if there is duplicate" do
+      @list.append("cat")
+      @list.append("dog")
+      @list.append("cat")
+      _(@list.index("cat")).must_equal(0)
+    end
+
+    it "returns nil for non-existent value" do
+      @list.append("cat")
+      @list.append("dog")
+      _(@list.index("bird")).must_be_nil
+    end
+  end
 end
