@@ -172,4 +172,27 @@ describe LinkedList do
       _(@list.index("bird")).must_be_nil
     end
   end
+  describe "#to_s" do
+    it "returns empty string for empty list" do
+      _(@list.to_s).must_equal("")
+    end
+
+    it "returns string representation of single node of the list" do
+      @list.append("cat")
+      _(@list.to_s).must_equal("( cat ) -> nil")
+    end
+
+    it "returns string representation of multiple nodes of the list" do
+      @list.append("dog")
+      @list.append("cat")
+      @list.append("bird")
+      _(@list.to_s).must_equal("( dog ) -> ( cat ) -> ( bird ) -> nil")
+    end
+
+    it "returns string representation of the node's stored value even if it is nil" do
+      @list.append("dog")
+      @list.append(nil)
+      _(@list.to_s).must_equal("( dog ) -> (  ) -> nil")
+    end
+  end
 end
