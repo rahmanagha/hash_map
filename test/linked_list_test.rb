@@ -196,7 +196,7 @@ describe LinkedList do
     end
   end
 
-  describe "insert_at" do
+  describe "#insert_at" do
     it "inserts new nodes with the given values at given index and preserves the order" do
       @list.append("dog")
       @list.append("cat")
@@ -257,6 +257,63 @@ describe LinkedList do
       @list.append("dog")
       @list.insert_at(0, "cat", "bird")
       _(@list.to_s).must_equal("( cat ) -> ( bird ) -> ( dog ) -> nil")
+    end
+  end
+  
+  describe "#remove_at" do
+    
+    it "removes the head of list when index is zero" do
+      @list.append("dog")
+      @list.append("cat")
+      @list.append("bird")
+      @list.remove_at(0)
+      _(@list.size).must_equal(2)
+      _(@list.to_s).must_equal("( cat ) -> ( bird ) -> nil")
+    end
+  
+    it "removes head of the list when list have one node and index is zero" do
+      @list.append("cat")
+      @list.remove_at(0)
+      _(@list.size).must_equal(0)
+      _(@list.to_s).must_equal("")
+    end
+
+    it "removes the last node" do
+      @list.append("dog")
+      @list.append("cat")
+      @list.remove_at(1)
+      _(@list.size).must_equal(1)
+      _(@list.to_s).must_equal("( dog ) -> nil")
+    end
+
+    it "removes a node from the middle and relinks its neighbors" do
+      @list.append("dog")
+      @list.append("cat")
+      @list.append("bird")
+      @list.remove_at(1)
+     _(@list.to_s).must_equal("( dog ) -> ( bird ) -> nil")
+    end
+
+    it "raises an IndexError when list is empty" do
+      error = assert_raises(IndexError) { @list.remove_at(0) }
+      _(error.message).must_equal("index out of bounds")
+    end
+
+    it "raises an IndexError when index equals size" do
+      @list.append("dog")
+      @list.append("cat")
+      assert_raises(IndexError) { @list.remove_at(2) }
+    end
+
+    it "raises an IndexError when index is greater than size" do
+      @list.append("dog")
+      @list.append("cat")
+      assert_raises(IndexError) { @list.remove_at(3) }
+    end
+
+    it "raises an IndexError when index is negative" do
+      @list.append("dog")
+      assert_raises(IndexError) { @list.remove_at(-1) }
     end
   end
 end
