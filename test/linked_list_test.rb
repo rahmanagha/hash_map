@@ -195,4 +195,68 @@ describe LinkedList do
       _(@list.to_s).must_equal("( dog ) -> (  ) -> nil")
     end
   end
+
+  describe "insert_at" do
+    it "inserts new nodes with the given values at given index and preserves the order" do
+      @list.append("dog")
+      @list.append("cat")
+      @list.insert_at(1,"bird","fish")
+      _(@list.size).must_equal(4)
+      _(@list.to_s).must_equal("( dog ) -> ( bird ) -> ( fish ) -> ( cat ) -> nil")
+    end
+
+    it "inserts to head of the list when index is zero and list is not empty" do
+      @list.append("dog")
+      @list.insert_at(0, "cat")
+      _(@list.to_s).must_equal("( cat ) -> ( dog ) -> nil")
+    end
+
+    it "inserts to head of the list when index is zero and list is empty" do
+      @list.insert_at(0, "cat")
+      _(@list.to_s).must_equal("( cat ) -> nil")
+      _(@list.size).must_equal(1)
+    end
+
+    it "raises an IndexError if it is called with an index that is out of bounds" do
+      @list.append("dog")
+      @list.append("cat")
+      error = assert_raises(IndexError) { @list.insert_at(3, "bird") }
+      _(error.message).must_equal("index out of bounds")
+    end
+
+    it "raises an IndexError if index is negative" do
+      @list.append("cat")
+      _{ @list.insert_at(-1, "bird") }.must_raise(IndexError)
+    end
+
+    it "appends when index equals size" do
+      @list.append("dog")
+      @list.append("cat")
+      @list.insert_at(2, "bird")
+      _(@list.to_s).must_equal("( dog ) -> ( cat ) -> ( bird ) -> nil")
+    end
+
+    it "is a no-op when called with no values at index 0" do
+      @list.append("dog")
+      @list.insert_at(0)
+      _(@list.to_s).must_equal("( dog ) -> nil")
+      _(@list.size).must_equal(1)
+    end
+
+    it "raises even with no values when index is out of bounds" do
+      @list.append("dog")
+      @list.append("cat")
+      assert_raises(IndexError) { @list.insert_at(3) }
+    end
+
+    it "raises on an empty list when index is not zero" do
+      assert_raises(IndexError) { @list.insert_at(1, "cat") }
+    end
+
+    it "preserves order when inserting multiple values at index 0" do
+      @list.append("dog")
+      @list.insert_at(0, "cat", "bird")
+      _(@list.to_s).must_equal("( cat ) -> ( bird ) -> ( dog ) -> nil")
+    end
+  end
 end
