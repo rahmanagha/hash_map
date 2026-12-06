@@ -17,5 +17,9 @@ describe HashMap do
     it "returns an integer" do
       _(@hash_map.hash("Jon")).must_be_kind_of(Integer)
     end
+
+    it "returns different hashes for different keys" do
+      _(@hash_map.hash("John")).wont_equal(@hash_map.hash("Jane"))
+    end
   end
 end
