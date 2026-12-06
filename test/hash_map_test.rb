@@ -13,5 +13,9 @@ describe HashMap do
       key2 = @hash_map_2.hash("Jane")
       _(key1).must_equal(key2)
     end
+
+    it "returns an integer" do
+      _(@hash_map.hash("Jon")).must_be_kind_of(Integer)
+    end
   end
 end
