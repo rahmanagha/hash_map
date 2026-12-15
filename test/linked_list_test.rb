@@ -316,4 +316,48 @@ describe LinkedList do
       assert_raises(IndexError) { @list.remove_at(-1) }
     end
   end
+
+  describe "#each" do
+    it "does not call the block for an empty list" do
+      called = false
+      @list.each { |_| called = true }
+      _(called).must_equal(false)
+    end
+
+    it "yields the value of the single node" do
+      @list.append("dog")
+      yielded = []
+      @list.each { |value| yielded << value }
+      _(yielded).must_equal(["dog"])
+    end
+
+    it "yields each value in list order" do
+      @list.append("dog")
+      @list.append("cat")
+      @list.append("bird")
+      yielded = []
+      @list.each { |value| yielded << value }
+      _(yielded).must_equal(["dog", "cat", "bird"])
+    end
+
+    it "yields nil for a node whose stored value is nil" do
+      @list.append("dog")
+      @list.append(nil)
+      @list.append("cat")
+      yielded = []
+      @list.each { |value| yielded << value }
+      _(yielded).must_equal(["dog", nil, "cat"])
+    end
+
+    it "returns the receiver" do
+      @list.append("dog")
+      result = @list.each { |v| }
+      _(result).must_be_same_as(@list)
+    end
+
+    it "raises LocalJumpError when called without a block" do
+      @list.append("dog")
+      _{ @list.each }.must_raise(LocalJumpError)
+    end
+  end
 end

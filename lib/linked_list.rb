@@ -2,6 +2,9 @@ require_relative "./node"
 
 class LinkedList 
   attr_accessor :first_node
+
+  include Enumerable
+
   def initialize(first_node = nil)
     @first_node = first_node
   end
@@ -115,6 +118,14 @@ class LinkedList
     raise IndexError, "index out of bounds" unless current_node && current_node.next_node
     current_node.next_node = current_node.next_node.next_node
     return
+  end
+  def each
+    current_node = @first_node
+    while current_node
+      yield current_node.value
+      current_node = current_node.next_node
+    end
+    self
   end
   private
   def last_node
