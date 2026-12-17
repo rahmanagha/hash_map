@@ -22,4 +22,31 @@ describe HashMap do
       _(@hash_map.hash("John")).wont_equal(@hash_map.hash("Jane"))
     end
   end
+
+  describe "#set" do
+    it "adds key and value pair to bucket" do
+      @hash_map.set("Bruce", "Wayne")
+      _(@hash_map.get("Bruce")).must_equal("Wayne")
+    end
+
+    it "overwrites existing value if key is the same" do
+      @hash_map.set("Bruce", "Wayne")
+      @hash_map.set("Bruce", "Lee")
+      _(@hash_map.get("Bruce")).must_equal("Lee")
+    end
+
+    it "two distinct keys don't overwrite each other's value" do
+      @hash_map.set("Rama", 1)
+      @hash_map.set("Sita", 2)
+      _(@hash_map.get("Rama")).must_equal(1)
+      _(@hash_map.get("Sita")).must_equal(2)
+    end
+  end
+
+  describe "#get" do
+    it "returns nil for a missing key" do
+      @hash_map.set("Bruce", "Wayne")
+      _(@hash_map.get("Brute")).must_be_nil
+    end
+  end
 end
