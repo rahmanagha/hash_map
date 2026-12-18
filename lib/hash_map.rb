@@ -34,4 +34,11 @@ class HashMap
     entry = @bucket[index].find { |e| e[0] == key }
     entry&.last
   end
+
+  def has?(key)
+    index = hash(key) % capacity
+    return false unless @bucket[index]
+    entry = @bucket[index].find { |e| e[0] == key }
+    !!entry
+  end
 end

@@ -49,4 +49,32 @@ describe HashMap do
       _(@hash_map.get("Brute")).must_be_nil
     end
   end
+
+  describe "#has?" do
+    
+    it "returns true if key is in the hash map" do
+      @hash_map.set("Bruce", "Wayne")
+      _(@hash_map.has?("Bruce")).must_equal(true)
+    end
+
+    it "returns false if key is not in the populated hash map" do
+      @hash_map.set("Bruce", "Wayne")
+      @hash_map.set("Tony", "Stark")
+      _(@hash_map.has?("Brute")).must_equal(false)
+    end
+
+    it "returns false if the map is empty" do
+      _(@hash_map.has?("Bruce")).must_equal(false)
+    end
+
+    it "when the value for the key is nil" do
+      @hash_map.set("Bruce", nil)
+      _(@hash_map.has?("Bruce")).must_equal(true)
+    end
+
+    it "returns false when absent key hashes to an occupied bucket" do
+      @hash_map.set("Rama", 1)
+      _(@hash_map.has?("Sita")).must_equal(false)
+    end
+  end
 end
