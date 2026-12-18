@@ -77,4 +77,50 @@ describe HashMap do
       _(@hash_map.has?("Sita")).must_equal(false)
     end
   end
+
+  describe "#remove" do
+    it "removes the entry with that key and return the deleted entry’s value" do
+      @hash_map.set("Bruce", "Wayne")
+      @hash_map.set("Tony", "Stark")
+      _(@hash_map.remove("Bruce")).must_equal("Wayne")
+      _(@hash_map.has?("Bruce")).must_equal(false)
+    end
+
+    it "returns nil for a missing key" do
+      @hash_map.set("Bruce", "Wayne")
+      _(@hash_map.remove("Tony")).must_be_nil
+    end
+
+    it "returns nil for an empty map" do
+      _(@hash_map.remove("Bruce")).must_be_nil
+    end
+
+    it "removes the key whose stored value is nil" do
+      @hash_map.set("dog", nil)
+      _(@hash_map.remove("dog")).must_be_nil
+      _(@hash_map.has?("dog")).must_equal(false)
+    end
+
+    it "removes a non-head entry and preserves the rest of the bucket" do
+      @hash_map.set("Rama", 1)
+      @hash_map.set("Sita", 2)
+      _(@hash_map.remove("Sita")).must_equal(2)
+      _(@hash_map.has?("Sita")).must_equal(false)
+      _(@hash_map.has?("Rama")).must_equal(true)
+    end
+
+    it "removes the head entry of a bucket" do
+      @hash_map.set("Rama", 1)
+      @hash_map.set("Sita", 2)
+      _(@hash_map.remove("Rama")).must_equal(1)
+      _(@hash_map.has?("Sita")).must_equal(true)
+      _(@hash_map.has?("Rama")).must_equal(false)
+    end
+
+    it "returns nil when absent key hashes to an occupied bucket" do
+      @hash_map.set("Rama", 1)
+      _(@hash_map.remove("Sita")).must_be_nil
+      _(@hash_map.has?("Rama")).must_equal(true)
+    end
+  end
 end

@@ -41,4 +41,15 @@ class HashMap
     entry = @bucket[index].find { |e| e[0] == key }
     !!entry
   end
+
+  def remove(key)
+    index = hash(key) % capacity
+    return unless @bucket[index]
+    entry = @bucket[index].find { |e| e[0] == key }
+    return unless entry
+    value = entry.last
+    entry_index = @bucket[index].index(entry)
+    @bucket[index].remove_at(entry_index)
+    value
+  end
 end
