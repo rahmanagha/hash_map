@@ -17,9 +17,9 @@ class HashMap
   end
   
   def set(key, value)
-    index = hash(key) % capacity
+    index = index_for(key)
     @bucket[index] ||= LinkedList.new
-    entry = @bucket[index].find { |e| e[0] == key }
+    entry = entry_for(@bucket[index], key)
     if entry
       entry[1] = value
     else
@@ -29,27 +29,37 @@ class HashMap
   end
 
   def get(key)
-    index = hash(key) % capacity
+    index = index_for(key)
     return unless @bucket[index]
-    entry = @bucket[index].find { |e| e[0] == key }
+    entry = entry_for(@bucket[index], key)
     entry&.last
   end
 
   def has?(key)
-    index = hash(key) % capacity
+    index = index_for(key)
     return false unless @bucket[index]
-    entry = @bucket[index].find { |e| e[0] == key }
+    entry = entry_for(@bucket[index], key)
     !!entry
   end
 
   def remove(key)
-    index = hash(key) % capacity
+    index = index_for(key)
     return unless @bucket[index]
-    entry = @bucket[index].find { |e| e[0] == key }
+    entry = entry_for(@bucket[index], key)
     return unless entry
     value = entry.last
     entry_index = @bucket[index].index(entry)
     @bucket[index].remove_at(entry_index)
     value
+  end
+
+  private
+
+  def index_for(key)
+    hash(key) % capacity
+  end
+
+  def entry_for(bucket, key)
+    bucket.find { |e| e[0] == key }
   end
 end
