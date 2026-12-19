@@ -261,4 +261,67 @@ describe HashMap do
       _(@hash_map.keys).must_equal([])
     end
   end
+
+  describe "#values" do
+    it "returns an empty array for an empty map" do
+      _(@hash_map.values).must_equal([])
+    end
+
+    it "returns array of one value for a single entry map" do
+      @hash_map.set("dog", 1)
+      _(@hash_map.values).must_equal([1])
+    end
+
+    it "returns array of all the values for a multiple entries map" do
+      @hash_map.set("dog", 1)
+      @hash_map.set("cat", 2)
+      @hash_map.set("bird", 3)
+      values = @hash_map.values
+      _(values.length).must_equal(3)
+      _(values.include?(1)).must_equal(true)
+      _(values.include?(3)).must_equal(true)
+      _(values.include?(2)).must_equal(true)
+    end
+
+    it "does not duplicate a value after an overwrite" do
+      @hash_map.set("Bruce", "Wayne")
+      @hash_map.set("Bruce", "Lee")
+      _(@hash_map.values).must_equal(["Lee"])
+    end
+
+    it "includes both values after a collision" do
+      @hash_map.set("Rama", 1)
+      @hash_map.set("Sita", 2)
+      values = @hash_map.values
+      _(values.length).must_equal(2)
+      _(values.include?(1)).must_equal(true)
+      _(values.include?(2)).must_equal(true)
+    end
+
+    it "includes a nil value" do
+      @hash_map.set("Bruce", nil)
+      _(@hash_map.values).must_equal([nil])
+    end
+
+    it "keeps duplicate values from different keys" do
+      @hash_map.set("dog", 1)
+      @hash_map.set("cat", 1)
+      values = @hash_map.values
+      _(values.length).must_equal(2)
+      _(values.include?(1)).must_equal(true)
+    end
+
+    it "omits a removed value" do
+      @hash_map.set("dog", 1)
+      @hash_map.set("cat", 2)
+      @hash_map.remove("dog")
+      _(@hash_map.values).must_equal([2])
+    end
+
+    it "returns an empty array after clear" do
+      @hash_map.set("Bruce", "Lee")
+      @hash_map.clear
+      _(@hash_map.values).must_equal([])
+    end
+  end
 end
