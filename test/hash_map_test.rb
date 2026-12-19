@@ -206,4 +206,59 @@ describe HashMap do
       _(@hash_map.bucket.length).must_equal(@hash_map.capacity)
     end
   end
+
+  describe "#keys" do
+    it "returns an empty array for an empty map" do
+      _(@hash_map.keys).must_equal([])
+    end
+
+    it "returns array of one key for a single entry map" do
+      @hash_map.set("dog", 1)
+      _(@hash_map.keys).must_equal(["dog"])
+    end
+
+    it "returns array of all the keys for a multiple entries map" do
+      @hash_map.set("dog", 1)
+      @hash_map.set("cat", 2)
+      @hash_map.set("bird", 3)
+      keys = @hash_map.keys
+      _(keys.length).must_equal(3)
+      _(keys.include?("bird")).must_equal(true)
+      _(keys.include?("dog")).must_equal(true)
+      _(keys.include?("cat")).must_equal(true)
+    end
+
+    it "does not duplicate a key after an overwrite" do
+      @hash_map.set("Bruce", "Wayne")
+      @hash_map.set("Bruce", "Lee")
+      _(@hash_map.keys).must_equal(["Bruce"])
+    end
+
+    it "includes both keys after a collision" do
+      @hash_map.set("Rama", 1)
+      @hash_map.set("Sita", 2)
+      keys = @hash_map.keys
+      _(keys.length).must_equal(2)
+      _(keys.include?("Rama")).must_equal(true)
+      _(keys.include?("Sita")).must_equal(true)
+    end
+
+    it "includes a key with a nil value" do
+      @hash_map.set("Bruce", nil)
+      _(@hash_map.keys).must_equal(["Bruce"])
+    end
+
+    it "omits a removed key" do
+      @hash_map.set("dog", 1)
+      @hash_map.set("cat", 2)
+      @hash_map.remove("dog")
+      _(@hash_map.keys).must_equal(["cat"])
+    end
+
+    it "returns an empty array after clear" do
+      @hash_map.set("Bruce", "Lee")
+      @hash_map.clear
+      _(@hash_map.keys).must_equal([])
+    end
+  end
 end

@@ -61,6 +61,14 @@ class HashMap
     @bucket = Array.new(@capacity)
   end
 
+  def keys
+    @bucket.compact.each_with_object([]) do |b, k|
+      b.each do |e|
+        k << e[0]
+      end
+    end
+  end
+
   private
 
   def index_for(key)
