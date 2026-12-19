@@ -172,4 +172,38 @@ describe HashMap do
       _(@hash_map.length).must_equal(2)
     end
   end
+
+  describe "#clear" do
+    it "leaves a populated map with length 0 and makes previously present keys unreachable" do
+      @hash_map.set("dog", 1)
+      @hash_map.set("cat", 2)
+      @hash_map.clear
+      _(@hash_map.length).must_equal(0)
+      _(@hash_map.has?("cat")).must_equal(false)
+    end
+
+    it "doesn't raise an error on empty map" do
+      @hash_map.clear
+      _(@hash_map.length).must_equal(0)
+    end
+
+    it "removes entries across multiple buckets including colliding keys" do
+      @hash_map.set("Bruce", "Wayne")
+      @hash_map.set("Tony", "Stark")
+      @hash_map.set("Rama", 1)
+      @hash_map.set("Sita", 2)
+      @hash_map.clear
+      _(@hash_map.length).must_equal(0)
+      _(@hash_map.has?("Bruce")).must_equal(false)
+      _(@hash_map.has?("Tony")).must_equal(false)
+      _(@hash_map.has?("Rama")).must_equal(false)
+      _(@hash_map.has?("Sita")).must_equal(false)
+    end
+
+    it "preserves capacity" do
+      @hash_map.clear
+      @hash_map.set("dog", 1)
+      _(@hash_map.bucket.length).must_equal(@hash_map.capacity)
+    end
+  end
 end

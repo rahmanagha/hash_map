@@ -57,6 +57,10 @@ class HashMap
     @bucket.compact.sum {|b| b.size}
   end
 
+  def clear
+    @bucket = Array.new(@capacity)
+  end
+
   private
 
   def index_for(key)
