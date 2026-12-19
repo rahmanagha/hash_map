@@ -53,6 +53,10 @@ class HashMap
     value
   end
 
+  def length
+    @bucket.compact.sum {|b| b.size}
+  end
+
   private
 
   def index_for(key)

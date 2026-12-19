@@ -123,4 +123,53 @@ describe HashMap do
       _(@hash_map.has?("Rama")).must_equal(true)
     end
   end
+
+  describe "#length" do
+    it "returns zero for an empty map" do
+      _(@hash_map.length).must_equal(0)
+    end
+
+    it "returns one for a single entry map" do
+      @hash_map.set("cat", 1)
+      _(@hash_map.length).must_equal(1)
+    end
+
+    it "returns number of entries for a map with multiple entries" do
+      @hash_map.set("cat", 1)
+      @hash_map.set("dog", 2)
+      @hash_map.set("bird", 3)
+      _(@hash_map.length).must_equal(3)
+    end
+
+    it "doesn't change after one of the entries got overwritten" do
+      @hash_map.set("Bruce", "Wayne")
+      @hash_map.set("Bruce", "Lee")
+      _(@hash_map.length).must_equal(1)
+    end
+
+    it "counts both entries after collision" do
+      @hash_map.set("Rama", 1)
+      @hash_map.set("Sita", 2)
+      _(@hash_map.length).must_equal(2)
+    end
+
+    it "counts entries with the value of nil" do
+      @hash_map.set("dog", nil)
+      _(@hash_map.length).must_equal(1)
+    end
+
+    it "decreases by one after a remove" do
+      @hash_map.set("dog", 1)
+      @hash_map.set("cat", 2)
+      @hash_map.remove("dog")
+      _(@hash_map.length).must_equal(1)
+    end
+
+    it "doesn't change after removing a missing key" do
+      @hash_map.set("dog", 1)
+      @hash_map.set("cat", 2)
+      @hash_map.remove("bird")
+      _(@hash_map.length).must_equal(2)
+    end
+  end
 end
