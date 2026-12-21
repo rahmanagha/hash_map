@@ -91,7 +91,9 @@ class HashMap
   private
 
   def index_for(key)
-    hash(key) % capacity
+    index = hash(key) % capacity
+    raise IndexError if index.negative? || index >= @bucket.length
+    index
   end
 
   def entry_for(bucket, key)
