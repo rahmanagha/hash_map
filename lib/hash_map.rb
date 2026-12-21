@@ -77,6 +77,14 @@ class HashMap
     end
   end
 
+  def entries
+    @bucket.compact.each_with_object([]) do |b, ents|
+      b.each do |e|
+        ents << e.dup
+      end
+    end
+  end
+
   private
 
   def index_for(key)
