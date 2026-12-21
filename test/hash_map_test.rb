@@ -200,10 +200,13 @@ describe HashMap do
       _(@hash_map.has?("Sita")).must_equal(false)
     end
 
-    it "preserves capacity" do
+    it "resets capacity to 16 after clear on a grown map" do
+      (1..13).each { |i| @hash_map.set("key#{i}", i) }
+      _(@hash_map.capacity).must_equal(32)
       @hash_map.clear
-      @hash_map.set("dog", 1)
-      _(@hash_map.bucket.length).must_equal(@hash_map.capacity)
+      _(@hash_map.capacity).must_equal(16)
+      _(@hash_map.bucket.length).must_equal(16)
+      _(@hash_map.length).must_equal(0)
     end
   end
 
@@ -387,6 +390,71 @@ describe HashMap do
       @hash_map.set("Bruce", "Lee")
       @hash_map.clear
       _(@hash_map.entries).must_equal([])
+    end
+  end
+
+  describe "resizing" do
+    it "doubles capacity when entries exceed the load factor" do
+      (1..13).each { |i| @hash_map.set("key#{i}", i) }
+      _(@hash_map.capacity).must_equal(32)
+      _(@hash_map.bucket.length).must_equal(32)
+      _(@hash_map.length).must_equal(13)
+    end
+
+    it "does not grow at exactly the load factor threshold" do
+      (1..12).each { |i| @hash_map.set("key#{i}", i) }
+      _(@hash_map.capacity).must_equal(16)
+      _(@hash_map.bucket.length).must_equal(16)
+      _(@hash_map.length).must_equal(12)
+    end
+
+    it "preserves all entries after growing" do
+      (1..13).each { |i| @hash_map.set("key#{i}", i) }
+      (1..13).each do |i|
+      _(@hash_map.get("key#{i}")).must_equal(i)
+      end
+    end
+
+    it "grows again when entries exceed the new load factor" do
+      (1..25).each { |i| @hash_map.set("key#{i}", i) }
+      _(@hash_map.capacity).must_equal(64)
+      _(@hash_map.length).must_equal(25)
+    end
+
+    it "shrinks when entries fall below half the load factor, but not before" do
+      (1..13).each { |i| @hash_map.set("key#{i}", i) }
+      @hash_map.remove("key13")
+      _(@hash_map.capacity).must_equal(32)   # length 12 — not yet underloaded
+      _(@hash_map.length).must_equal(12)
+      @hash_map.remove("key12")
+      _(@hash_map.capacity).must_equal(16)   # length 11 — underloaded
+      _(@hash_map.length).must_equal(11)
+    end
+
+    it "preserves remaining entries after shrinking" do
+      (1..13).each { |i| @hash_map.set("key#{i}", i) }
+      @hash_map.remove("key13")
+      @hash_map.remove("key12")
+      _(@hash_map.capacity).must_equal(16)
+      (1..11).each do |i|
+        _(@hash_map.get("key#{i}")).must_equal(i)
+      end
+    end
+
+    it "never shrinks below 16" do
+      (1..13).each { |i| @hash_map.set("key#{i}", i) }
+      (1..13).each { |i| @hash_map.remove("key#{i}") }
+      _(@hash_map.capacity).must_equal(16)
+      _(@hash_map.bucket.length).must_equal(16)
+    end
+
+    it "resets capacity to 16 after clear on a grown map" do
+      (1..13).each { |i| @hash_map.set("key#{i}", i) }
+      _(@hash_map.capacity).must_equal(32)
+      @hash_map.clear
+      _(@hash_map.capacity).must_equal(16)
+      _(@hash_map.bucket.length).must_equal(16)
+      _(@hash_map.length).must_equal(0)
     end
   end
 end

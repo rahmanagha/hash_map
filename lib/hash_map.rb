@@ -24,6 +24,7 @@ class HashMap
       entry[1] = value
     else
       @bucket[index].append([key, value])
+      resize(:grow) if overloaded?
     end
     return
   end
@@ -50,6 +51,7 @@ class HashMap
     value = entry.last
     entry_index = @bucket[index].index(entry)
     @bucket[index].remove_at(entry_index)
+    resize(:shrink) if underloaded?
     value
   end
 
@@ -58,6 +60,7 @@ class HashMap
   end
 
   def clear
+    @capacity = 16
     @bucket = Array.new(@capacity)
   end
 
@@ -93,5 +96,31 @@ class HashMap
 
   def entry_for(bucket, key)
     bucket.find { |e| e[0] == key }
+  end
+
+  def overloaded?
+    @capacity * @load_factor < length
+  end
+
+  def underloaded?
+    (@capacity * @load_factor) / 2 > length
+  end
+
+  def resize(direction)
+    new_capacity = case direction
+                   when :grow then @capacity * 2
+                   when :shrink then @capacity / 2
+                   else return
+                   end
+
+    return if direction == :shrink && @capacity <= 16
+
+    existing_entries = entries
+    @capacity = new_capacity
+    @bucket = Array.new(@capacity)
+
+    existing_entries.each do |key, value|
+      set(key, value)
+    end
   end
 end
