@@ -10,6 +10,8 @@ class HashSet
     self
   end
 
+  alias << add
+
   def include?(key)
     @map.has?(key)
   end

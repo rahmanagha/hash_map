@@ -91,4 +91,18 @@ describe HashSet do
       _(arr.include?("bird")).must_equal(true)
     end
   end
+
+  describe "#<<" do
+    it "adds the key to the set" do
+      @set << "cat"
+      _(@set.include?("cat")).must_equal(true)
+    end
+
+    it "returns the set itself so calls can be chained" do
+      @set << "cat" << "dog"
+      _(@set.include?("cat")).must_equal(true)
+      _(@set.include?("dog")).must_equal(true)
+      _(@set.length).must_equal(2)
+    end
+  end
 end
