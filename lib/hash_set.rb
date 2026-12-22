@@ -21,4 +21,8 @@ class HashSet
   def delete(key)
     @map.remove(key) && key
   end
+
+  def clear
+    @map.clear
+  end
 end

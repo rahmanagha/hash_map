@@ -64,4 +64,14 @@ describe HashSet do
       _(@set.delete("dog")).must_be_nil
     end
   end
+
+  describe "#clear" do
+    it "removes all keys" do
+      @set.add("cat")
+      @set.add("dog")
+      @set.clear
+      _(@set.length).must_equal(0)
+      _(@set.include?("cat")).must_equal(false)
+    end
+  end
 end
