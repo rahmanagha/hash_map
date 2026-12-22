@@ -51,4 +51,17 @@ describe HashSet do
       _(@set.length).must_equal(2)
     end
   end
+
+  describe "#delete" do
+    it "removes the key and returns it" do
+      @set.add("cat")
+      _(@set.delete("cat")).must_equal("cat")
+      _(@set.include?("cat")).must_equal(false)
+    end
+
+    it "returns nil for a key that is not in the set" do
+      @set.add("cat")
+      _(@set.delete("dog")).must_be_nil
+    end
+  end
 end

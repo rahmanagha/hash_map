@@ -17,4 +17,8 @@ class HashSet
   def length
     @map.length
   end
+
+  def delete(key)
+    @map.remove(key) && key
+  end
 end
