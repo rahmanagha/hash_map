@@ -74,4 +74,21 @@ describe HashSet do
       _(@set.include?("cat")).must_equal(false)
     end
   end
+
+  describe "#to_a" do
+    it "returns an empty array for an empty set" do
+      _(@set.to_a).must_equal([])
+    end
+
+    it "returns all stored keys" do
+      @set.add("cat")
+      @set.add("dog")
+      @set.add("bird")
+      arr = @set.to_a
+      _(arr.length).must_equal(3)
+      _(arr.include?("cat")).must_equal(true)
+      _(arr.include?("dog")).must_equal(true)
+      _(arr.include?("bird")).must_equal(true)
+    end
+  end
 end

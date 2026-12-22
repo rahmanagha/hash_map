@@ -25,4 +25,8 @@ class HashSet
   def clear
     @map.clear
   end
+
+  def to_a
+    @map.keys
+  end
 end
